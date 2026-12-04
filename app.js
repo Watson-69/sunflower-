@@ -17,6 +17,7 @@
   const windSlider = document.getElementById("wind-slider");
   const densitySlider = document.getElementById("density-slider");
   const themeChips = Array.from(document.querySelectorAll("[data-theme]"));
+  // interactive engine
   const modeChips = Array.from(document.querySelectorAll("[data-mode]"));
 
   // High-detail tonal ramps tailored for Helianthus (sunflowers)
@@ -46,7 +47,7 @@
     theme: "botanical",
     mode: "breeze",
     windScale: 1,
-    densityScale: 1.2,
+    densityScale: parseFloat(densitySlider.value) || 1.2,
     playing: !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
     time: 0,
     lastTs: 0,
@@ -147,7 +148,7 @@
 
     const baseCellW = clamp(drawW / 145, 4.2, 8.8) / state.densityScale;
     const charAspect = 0.56;
-    const cellW = clamp(baseCellW, 2.8, 12);
+    const cellW = clamp(baseCellW, 3.4, 12);
     const cellH = cellW / charAspect;
 
     const cols = Math.max(32, Math.floor(drawW / cellW));
@@ -605,28 +606,7 @@
       zoneReadout.textContent = "Sunlit Garden";
     });
 
-    // keybindings placeholder
-    if (false) window.addEventListener("keydown", (e) => {
-      if (e.target.tagName === "INPUT") return;
-      if (e.code === "Space") {
-        e.preventDefault();
-        state.playing = !state.playing;
-        syncPlayButton();
-      } else if (e.key === "g" || e.key === "G") {
-        triggerGust();
-      } else if (e.key === "c" || e.key === "C") {
-        copyAsciiToClipboard();
-      } else if (e.key === "1") {
-        setTheme("botanical");
-      } else if (e.key === "2") {
-        setTheme("amber");
-      } else if (e.key === "3") {
-        setTheme("phosphor");
-      } else if (e.key === "4") {
-        setTheme("neon");
       }
-    });
-  }
 
   async function init() {
     syncPlayButton();
