@@ -3,17 +3,82 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#090806" />
+  <meta name="description" content="Responsive, interactive animated ASCII art of Helianthus annuus (sunflowers) with edge-aware detail, bloom ripples, and dynamic palettes." />
   <title>Helianthus // Interactive ASCII Sunflower</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+
   <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <div class="brand-text">
+          <h1>Helianthus</h1>
+          <span class="subtitle">Interactive ASCII Sunflower</span>
+        </div>
+      </div>
+
+      <div class="header-pills">
+        <div class="meta-pill zone-pill" id="zone-readout" aria-live="polite">Sunlit Garden</div>
+        <div class="meta-pill" id="grid-readout" aria-live="polite">-- × --</div>
+      </div>
+    </header>
+
     <main class="stage-wrap">
       <div class="stage-frame" id="stage-frame">
-        <canvas id="ascii-canvas"></canvas>
+        <canvas id="ascii-canvas" aria-label="Interactive animated ASCII art of golden sunflowers swaying in a sunlit breeze"></canvas>
+        <div class="hint-badge" id="hint-badge">Move to stir breeze • Click or tap to scatter golden pollen</div>
       </div>
     </main>
+
+    <footer class="controls-bar" role="toolbar" aria-label="ASCII animation controls">
+      <div class="control-group">
+        <button class="btn btn-primary" id="btn-play" type="button" aria-pressed="true" title="Play or pause (Space)">
+          <span class="btn-icon" id="play-icon">❚❚</span>
+          <span id="play-label">Pause</span>
+        </button>
+        <button class="btn" id="btn-gust" type="button" title="Send a wind gust across the sunflowers (G)">
+          <span class="btn-icon">≋</span>
+          <span>Gust</span>
+        </button>
+        <button class="btn" id="btn-copy" type="button" title="Copy current ASCII frame as text (C)">
+          <span class="btn-icon">⎘</span>
+          <span id="copy-label">Copy</span>
+        </button>
+      </div>
+
+      <div class="control-group" role="group" aria-label="Interaction mode">
+        <button class="btn btn-chip is-active" data-mode="breeze" type="button">Breeze</button>
+        <button class="btn btn-chip" data-mode="ripple" type="button">Ripple</button>
+        <button class="btn btn-chip" data-mode="spotlight" type="button">Lantern</button>
+      </div>
+
+      <div class="control-group" role="group" aria-label="Color palette">
+        <button class="btn btn-chip is-active" data-theme="botanical" type="button">Sunlit</button>
+        <button class="btn btn-chip" data-theme="amber" type="button">Amber Noir</button>
+        <button class="btn btn-chip" data-theme="phosphor" type="button">Phosphor</button>
+        <button class="btn btn-chip" data-theme="neon" type="button">Neon</button>
+      </div>
+
+      <div class="control-group control-sliders">
+        <label class="slider-label" for="wind-slider">
+          <span>Breeze</span>
+          <input id="wind-slider" type="range" min="0" max="2" step="0.1" value="1" />
+        </label>
+        <label class="slider-label" for="density-slider">
+          <span>Detail</span>
+          <input id="density-slider" type="range" min="0.8" max="2.0" step="0.05" value="1.2" />
+        </label>
+      </div>
+    </footer>
   </div>
+
   <script src="flower-data.js"></script>
   <script src="app.js"></script>
 </body>
