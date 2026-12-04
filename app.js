@@ -17,7 +17,7 @@
   const windSlider = document.getElementById("wind-slider");
   const densitySlider = document.getElementById("density-slider");
   const themeChips = Array.from(document.querySelectorAll("[data-theme]"));
-  // interactive engine
+  // interactive engine with gust & clipboard export
   const modeChips = Array.from(document.querySelectorAll("[data-mode]"));
 
   // High-detail tonal ramps tailored for Helianthus (sunflowers)
