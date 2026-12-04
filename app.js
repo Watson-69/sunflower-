@@ -17,7 +17,6 @@
   const windSlider = document.getElementById("wind-slider");
   const densitySlider = document.getElementById("density-slider");
   const themeChips = Array.from(document.querySelectorAll("[data-theme]"));
-  // interactive engine
   const modeChips = Array.from(document.querySelectorAll("[data-mode]"));
 
   // High-detail tonal ramps tailored for Helianthus (sunflowers)
@@ -47,7 +46,7 @@
     theme: "botanical",
     mode: "breeze",
     windScale: 1,
-    densityScale: parseFloat(densitySlider.value) || 1.2,
+    densityScale: parseFloat(densitySlider.value) || 2.0,
     playing: !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
     time: 0,
     lastTs: 0,
@@ -148,7 +147,7 @@
 
     const baseCellW = clamp(drawW / 145, 4.2, 8.8) / state.densityScale;
     const charAspect = 0.56;
-    const cellW = clamp(baseCellW, 3.4, 12);
+    const cellW = clamp(baseCellW, 2.8, 12);
     const cellH = cellW / charAspect;
 
     const cols = Math.max(32, Math.floor(drawW / cellW));
