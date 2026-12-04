@@ -1,0 +1,80 @@
+:root {
+  --bg: #080705;
+  --surface: rgba(22, 19, 13, 0.74);
+  --surface-border: rgba(250, 204, 21, 0.18);
+  --text: #f7f4eb;
+  --muted: #a69f8d;
+  --accent: #facc15;
+  --accent-strong: #fde047;
+  --emerald: #4ade80;
+  --radius: 16px;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --sans: "Space Grotesk", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.ambient-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(58% 50% at 38% 50%, rgba(234, 179, 8, 0.15), transparent 70%),
+    radial-gradient(48% 45% at 75% 32%, rgba(245, 158, 11, 0.13), transparent 68%),
+    radial-gradient(55% 45% at 42% 88%, rgba(34, 197, 94, 0.09), transparent 70%);
+}
+
+.app-shell {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100dvh;
+  height: 100dvh;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: clamp(10px, 2vw, 20px);
+  gap: clamp(10px, 1.6vh, 16px);
+}
+
+/* Stage */
+.stage-wrap {
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stage-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 240px;
+  border-radius: var(--radius);
+  background: radial-gradient(circle at 50% 48%, rgba(20, 22, 34, 0.88), rgba(7, 8, 12, 0.96));
+  border: 1px solid var(--surface-border);
+  overflow: hidden;
+}
+
+#ascii-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
