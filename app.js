@@ -17,7 +17,7 @@
   const windSlider = document.getElementById("wind-slider");
   const densitySlider = document.getElementById("density-slider");
   const themeChips = Array.from(document.querySelectorAll("[data-theme]"));
-  // interactive engine with gust & clipboard export
+  // interactive engine
   const modeChips = Array.from(document.querySelectorAll("[data-mode]"));
 
   // High-detail tonal ramps tailored for Helianthus (sunflowers)
@@ -606,7 +606,27 @@
       zoneReadout.textContent = "Sunlit Garden";
     });
 
+    window.addEventListener("keydown", (e) => {
+      if (e.target.tagName === "INPUT") return;
+      if (e.code === "Space") {
+        e.preventDefault();
+        state.playing = !state.playing;
+        syncPlayButton();
+      } else if (e.key === "g" || e.key === "G") {
+        triggerGust();
+      } else if (e.key === "c" || e.key === "C") {
+        copyAsciiToClipboard();
+      } else if (e.key === "1") {
+        setTheme("botanical");
+      } else if (e.key === "2") {
+        setTheme("amber");
+      } else if (e.key === "3") {
+        setTheme("phosphor");
+      } else if (e.key === "4") {
+        setTheme("neon");
       }
+    });
+  }
 
   async function init() {
     syncPlayButton();
